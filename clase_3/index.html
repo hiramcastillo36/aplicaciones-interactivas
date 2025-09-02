@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                🏎️ F1 Analytics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Datos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Carousel Section -->
+    <div class="container-fluid px-0 mb-5">
+        <div id="f1Carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#f1Carousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#f1Carousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#f1Carousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="text-white text-center p-5" style="min-height: 400px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://www.sparco-official.com/media/wysiwyg/Laurel_Lockup.png') center/cover;">
+                        <div>
+                            <h3 class="display-5 fw-bold mb-3">🏎️ Temporada F1 2024</h3>
+                            <p class="lead">Max Verstappen conquista su 4to campeonato consecutivo</p>
+                            <button class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#f1StatsModal">Ver Estadísticas</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="text-white text-center p-5" style="min-height: 400px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://preview.redd.it/mclaren-is-your-2024-formula-1-constructors-world-champion-v0-noh98lmwxm5e1.jpeg?auto=webp&s=2a5f4c5df4cde843f4c94d765cd7c905569d4d2f');">
+                        <div>
+                            <h3 class="display-5 fw-bold mb-3">🏆 McLaren Campeón</h3>
+                            <p class="lead">Primera victoria en constructores desde 1998</p>
+                            <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#mclarenModal">Conocer Más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="text-white text-center p-5" style="min-height: 400px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1549923746-c502d488b3ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') center/cover;">
+                        <div>
+                            <h3 class="display-5 fw-bold mb-3">📊 Análisis Avanzado</h3>
+                            <p class="lead">Tecnología de punta para equipos de F1</p>
+                            <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#analyticsModal">Nuestros Servicios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#f1Carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#f1Carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container-fluid mb-5">
+        <!-- Services Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">Nuestros Servicios</h2>
+                <p class="text-muted">Descubre todas las soluciones que ofrecemos</p>
+
+                <nav>
+                    <div class="nav nav-tabs justify-content-center" id="nav-tab" role="tablist">
+                        <button class="nav-link active" id="nav-desarrollo-tab" data-bs-toggle="tab" data-bs-target="#nav-desarrollo" type="button" role="tab" aria-controls="nav-desarrollo" aria-selected="true">Desarrollo</button>
+                        <button class="nav-link" id="nav-diseno-tab" data-bs-toggle="tab" data-bs-target="#nav-diseno" type="button" role="tab" aria-controls="nav-diseno" aria-selected="false">Diseño</button>
+                        <button class="nav-link" id="nav-consultoria-tab" data-bs-toggle="tab" data-bs-target="#nav-consultoria" type="button" role="tab" aria-controls="nav-consultoria" aria-selected="false">Consultoría</button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="tab-content" id="nav-tabContent">
+            <!-- Servicios de Desarrollo -->
+            <div class="tab-pane fade show active" id="nav-desarrollo" role="tabpanel" aria-labelledby="nav-desarrollo-tab">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        💻
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Apps F1 Mobile</h5>
+                                <p class="card-text text-muted">Desarrollo de aplicaciones móviles para equipos y fanáticos de F1</p>
+                                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        🌐
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Plataformas Web F1</h5>
+                                <p class="card-text text-muted">Desarrollo de plataformas web para gestión de datos de F1</p>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        🔧
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">APIs F1</h5>
+                                <p class="card-text text-muted">Desarrollo de APIs para integración de datos de carreras en tiempo real</p>
+                                <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios de Diseño -->
+            <div class="tab-pane fade" id="nav-diseno" role="tabpanel" aria-labelledby="nav-diseno-tab">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-purple text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px; background-color: #6f42c1;">
+                                        🎨
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">UI/UX F1</h5>
+                                <p class="card-text text-muted">Diseño de interfaces para dashboards y aplicaciones de F1</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#servicioModal" style="background-color: #6f42c1; border-color: #6f42c1;">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        📱
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Branding F1</h5>
+                                <p class="card-text text-muted">Identidad visual y branding para equipos y sponsors de F1</p>
+                                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        📊
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Visualización de Datos</h5>
+                                <p class="card-text text-muted">Diseño de gráficos y visualizaciones para datos de F1</p>
+                                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicios de Consultoría -->
+            <div class="tab-pane fade" id="nav-consultoria" role="tabpanel" aria-labelledby="nav-consultoria-tab">
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        📊
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Análisis Telemetría</h5>
+                                <p class="card-text text-muted">Planes estratégicos para el análisis de datos de rendimiento en tiempo real</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        🛡️
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Seguridad de Datos</h5>
+                                <p class="card-text text-muted">Protección y auditoría de seguridad para datos sensibles de F1</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                                        ☁️
+                                    </div>
+                                </div>
+                                <h5 class="card-title fw-bold">Cloud Computing</h5>
+                                <p class="card-text text-muted">Migración y optimización de infraestructura de datos en la nube</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#servicioModal">Más Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Table -->
+        <div class="mb-5">
+            <h2 class="fw-bold text-center mb-4">Estadísticas del Proyecto</h2>
+            <p class="text-center text-muted mb-4">Datos actualizados de temporada F1 2024 y análisis</p>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Proyecto</th>
+                            <th>Cliente</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Estado</th>
+                            <th>Presupuesto</th>
+                            <th>Equipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Telemetría Platform</td>
+                            <td>McLaren</td>
+                            <td>15/01/2024</td>
+                            <td>15/03/2024</td>
+                            <td><span class="badge bg-success">Completado</span></td>
+                            <td>$45,000</td>
+                            <td>8 personas</td>
+                        </tr>
+                        <tr>
+                            <td>Mobile Dashboard</td>
+                            <td>Red Bull Racing</td>
+                            <td>03/03/2024</td>
+                            <td>15/06/2024</td>
+                            <td><span class="badge bg-warning">En proceso</span></td>
+                            <td>$32,500</td>
+                            <td>4 personas</td>
+                        </tr>
+                        <tr>
+                            <td>Data Analytics</td>
+                            <td>Ferrari</td>
+                            <td>15/02/2024</td>
+                            <td>20/07/2024</td>
+                            <td><span class="badge bg-success">Completado</span></td>
+                            <td>$58,500</td>
+                            <td>5 personas</td>
+                        </tr>
+                        <tr>
+                            <td>Performance Monitor</td>
+                            <td>Mercedes</td>
+                            <td>06/03/2024</td>
+                            <td>12/06/2024</td>
+                            <td><span class="badge bg-primary">Revisión</span></td>
+                            <td>$29,000</td>
+                            <td>2 personas</td>
+                        </tr>
+                        <tr>
+                            <td>API Estrategia</td>
+                            <td>Alpine</td>
+                            <td>20/03/2024</td>
+                            <td>10/09/2024</td>
+                            <td><span class="badge bg-success">Completado</span></td>
+                            <td>$18,500</td>
+                            <td>3 personas</td>
+                        </tr>
+                        <tr>
+                            <td>Security Audit</td>
+                            <td>Aston Martin</td>
+                            <td>01/03/2024</td>
+                            <td>18/05/2024</td>
+                            <td><span class="badge bg-danger">Pendiente</span></td>
+                            <td>$8,500</td>
+                            <td>2 personas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mb-5">
+            <h2 class="fw-bold text-center mb-4">Preguntas Frecuentes</h2>
+            <p class="text-center text-muted mb-4">Resolvemos las dudas más comunes</p>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            ¿Cuánto tiempo toma desarrollar un análisis completo de F1?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            El tiempo de análisis varía según la complejidad de los datos, pero generalmente entre 2-4 semanas para un análisis completo de temporada.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            ¿Cuál es el costo promedio de un proyecto de telemetría?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Los costos dependen del alcance y tipo de datos requeridos. Max Verstappen ha ganado 4 campeonatos consecutivos con nuestro análisis.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            ¿Proporcionan datos en tiempo real durante las carreras?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Sí, ofrecemos monitoreo en tiempo real durante todas las carreras del calendario F1, con actualizaciones cada segundo.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            ¿Trabajan con todos los equipos de F1?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Trabajamos con múltiples equipos incluyendo McLaren, Red Bull Racing, Ferrari, Mercedes y Alpine para optimizar rendimiento.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            ¿Qué tecnologías utilizan para el análisis de F1?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Utilizamos IA avanzada, machine learning, Python para análisis predictivo y plataformas cloud para procesamiento en tiempo real.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="mb-5 bg-light">
+            <h2 class="fw-bold text-center mb-4">Contáctanos</h2>
+            <p class="text-center text-muted mb-4">¿Tienes un proyecto en mente? Conversemos sobre cómo podemos ayudarte</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow">
+                        <div class="card-body p-4" style="background: linear-gradient(135deg, #9397aa 0%, #6a9865 100%); color: white;">
+                            <form>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label" >Nombre completo</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label required">Correo electrónico</label>
+                                        <input type="email" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Empresa</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="tel" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo de Proyecto</label>
+                                    <select class="form-select" required>
+                                        <option>Selecciona el tipo de proyecto...</option>
+                                        <option>Análisis de Telemetría</option>
+                                        <option>Dashboard F1</option>
+                                        <option>Consultoría Estratégica</option>
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Presupuesto</label>
+                                    <select class="form-select" required>
+                                        <option>Selecciona tu presupuesto...</option>
+                                        <option>$5,000 - $15,000</option>
+                                        <option>$15,000 - $50,000</option>
+                                        <option>$50,000+</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Descripción del Proyecto</label>
+                                    <textarea class="form-control" rows="4" placeholder="Cuéntanos sobre tu proyecto, objetivos, funcionalidades deseadas..." required></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-light btn-lg px-5">📧 Enviar Consulta</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <h5 class="fw-bold">F1 Analytics</h5>
+                    <p>
+                        Somos expertos en análisis de datos de Formula 1 y soluciones tecnológicas innovadoras para equipos de carreras.
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h6>Servicios</h6>
+                    <div>
+                        <p>Análisis Web</p>
+                        <p>Apps Móviles</p>
+                        <p>Diseño UX/UI</p>
+                        <p>Blog F1</p>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h6>Empresa</h6>
+                    <div>
+                        <p>Sobre Nosotros</p>
+                        <p>Carreras</p>
+                        <p>Equipo</p>
+                        <p>Blog</p>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h6>Contacto</h6>
+                    <div>
+                        <p>📍 Av. Fórmula 1 Circuit</p>
+                        <p>📞 +52 123 456 7890</p>
+                        <p>✉️ info@f1analytics.com</p>
+                        <p>🕐 Lun-Vie: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light">© 2024 F1 Analytics. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Servicio Modal -->
+    <div class="modal fade" id="servicioModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">🏎️ Información del Servicio</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Servicios de F1 Analytics</h6>
+                    <p>Ofrecemos soluciones integrales para el mundo de la Fórmula 1, desde desarrollo de aplicaciones hasta análisis de datos en tiempo real.</p>
+
+                    <h6>Nuestras especialidades incluyen:</h6>
+                    <ul>
+                        <li>Desarrollo de aplicaciones móviles y web</li>
+                        <li>Análisis de telemetría en tiempo real</li>
+                        <li>Diseño de interfaces y experiencia de usuario</li>
+                        <li>Seguridad y protección de datos</li>
+                        <li>Infraestructura en la nube</li>
+                        <li>APIs para integración de datos</li>
+                    </ul>
+
+                    <p><strong>¿Interesado en nuestros servicios?</strong> Contáctanos para una consulta personalizada.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary">Contactar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- F1 Stats Modal -->
+    <div class="modal fade" id="f1StatsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">🏎️ Temporada F1 2024 - Estadísticas</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="bg-white p-4 rounded shadow">
+                        <h5 class="text-primary mb-3">Dashboard F1 2024 - Max Verstappen</h5>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="progress mb-2" style="height: 12px;">
+                                    <div class="progress-bar bg-danger" style="width: 85%">85% Dominancia</div>
+                                </div>
+                                <small class="text-muted">Max Verstappen - Red Bull Racing</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-muted small">Velocidad Promedio</div>
+                                <div class="fw-bold text-primary">315.2 km/h</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Mejor Tiempo</div>
+                                <div class="fw-bold text-success">1:12.000</div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <div class="text-muted small">Carreras Ganadas</div>
+                                <div class="fw-bold text-warning">7 victorias</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Puntos Total</div>
+                                <div class="fw-bold text-info">437 pts</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6>Datos Adicionales 2024:</h6>
+                        <ul class="list-unstyled">
+                            <li>• 4º Campeonato Mundial consecutivo</li>
+                            <li>• 24 carreras disputadas</li>
+                            <li>• 10 podios en total</li>
+                            <li>• Mejor posición en parrilla: 1º</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- McLaren Modal -->
+    <div class="modal fade" id="mclarenModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #ff8700; color: white;">
+                    <h5 class="modal-title">🏆 McLaren Campeón - Constructores 2024</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="bg-white p-4 rounded shadow">
+                        <h5 class="mb-3" style="color: #ff8700;">McLaren F1 Team - Estadísticas 2024</h5>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="progress mb-2" style="height: 12px;">
+                                    <div class="progress-bar" style="width: 90%; background-color: #ff8700;">90% Efectividad</div>
+                                </div>
+                                <small class="text-muted">Lando Norris & Oscar Piastri</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-muted small">Victorias</div>
+                                <div class="fw-bold text-primary">4 carreras</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Podios</div>
+                                <div class="fw-bold text-success">15 podios</div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <div class="text-muted small">Puntos Totales</div>
+                                <div class="fw-bold text-warning">608 pts</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Posición Final</div>
+                                <div class="fw-bold text-info">1º Lugar</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6>Logros Destacados 2024:</h6>
+                        <ul class="list-unstyled">
+                            <li>• Primera victoria en constructores desde 1998</li>
+                            <li>• Lando Norris: 1ª victoria en Miami</li>
+                            <li>• Oscar Piastri: 1ª victoria en Hungría</li>
+                            <li>• 26 años sin título de constructores</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div class="modal fade" id="analyticsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">📊 Análisis Avanzado F1</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="bg-white p-4 rounded shadow">
+                        <h5 class="text-success mb-3">Tecnología de Punta para F1</h5>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="progress mb-2" style="height: 12px;">
+                                    <div class="progress-bar bg-success" style="width: 95%">95% Precisión</div>
+                                </div>
+                                <small class="text-muted">Sistema de Análisis en Tiempo Real</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-muted small">Datos por Segundo</div>
+                                <div class="fw-bold text-primary">1,000+</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Sensores Activos</div>
+                                <div class="fw-bold text-success">300+</div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <div class="text-muted small">Equipos Atendidos</div>
+                                <div class="fw-bold text-warning">6 equipos</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted small">Precisión IA</div>
+                                <div class="fw-bold text-info">98.5%</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6>Servicios Especializados:</h6>
+                        <ul class="list-unstyled">
+                            <li>• Telemetría en tiempo real durante carreras</li>
+                            <li>• Análisis predictivo de estrategias</li>
+                            <li>• Machine Learning para optimización</li>
+                            <li>• Dashboards personalizados por equipo</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

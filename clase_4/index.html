@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones Interactivas - Clase 4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="text-center mb-4">Funciones JS</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="showFunction('sumar', this)">Sumar Numeros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('ordenar', this)">Ordenar Array</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('pares', this)">Encontrar Pares</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('palindromo', this)">Verificar Palindromo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('factorial', this)">Calcular Factorial</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('primo', this)">Verificar Primo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('fibonacci', this)">Serie Fibonacci</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('reverse', this)">Invertir Cadena</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('maximo', this)">Numero Maximo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showFunction('vocales', this)">Contar Vocales</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Funciones Interactivas</h1>
+                </div>
+
+                <!-- Function sections -->
+                <div id="sumar" class="function-section">
+                    <h3>Sumar Numeros</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="number" id="num1" class="form-control mb-2" placeholder="Primer Numero">
+                            <input type="number" id="num2" class="form-control mb-2" placeholder="Segundo Numero">
+                            <button class="btn btn-primary" onclick="ejecutarSumar()">Sumar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-sumar" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ordenar" class="function-section" style="display: none;">
+                    <h3>Ordenar Array</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="array-input" class="form-control mb-2" placeholder="Numeros separados por comas">
+                            <button class="btn btn-primary" onclick="ejecutarOrdenar()">Ordenar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-ordenar" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pares" class="function-section" style="display: none;">
+                    <h3>Encontrar Pares</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="pares-input" class="form-control mb-2" placeholder="Numeros separados por comas">
+                            <button class="btn btn-primary" onclick="ejecutarPares()">Encontrar Pares</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-pares" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="palindromo" class="function-section" style="display: none;">
+                    <h3>Verificar Palindromo</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="palindromo-input" class="form-control mb-2" placeholder="Ingresa una palabra">
+                            <button class="btn btn-primary" onclick="ejecutarPalindromo()">Verificar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-palindromo" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="factorial" class="function-section" style="display: none;">
+                    <h3>Calcular Factorial</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="number" id="factorial-input" class="form-control mb-2" placeholder="Ingresa un Numero">
+                            <button class="btn btn-primary" onclick="ejecutarFactorial()">Calcular</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-factorial" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="primo" class="function-section" style="display: none;">
+                    <h3>Verificar Numero Primo</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="number" id="primo-input" class="form-control mb-2" placeholder="Ingresa un Numero">
+                            <button class="btn btn-primary" onclick="ejecutarPrimo()">Verificar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-primo" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fibonacci" class="function-section" style="display: none;">
+                    <h3>Serie Fibonacci</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="number" id="fibonacci-input" class="form-control mb-2" placeholder="Cantidad de Numeros">
+                            <button class="btn btn-primary" onclick="ejecutarFibonacci()">Generar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-fibonacci" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="reverse" class="function-section" style="display: none;">
+                    <h3>Invertir Cadena</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="reverse-input" class="form-control mb-2" placeholder="Ingresa una cadena">
+                            <button class="btn btn-primary" onclick="ejecutarReverse()">Invertir</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-reverse" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="maximo" class="function-section" style="display: none;">
+                    <h3>Numero Maximo</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="maximo-input" class="form-control mb-2" placeholder="Numeros separados por comas">
+                            <button class="btn btn-primary" onclick="ejecutarMaximo()">Encontrar Maximo</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-maximo" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="vocales" class="function-section" style="display: none;">
+                    <h3>Contar Vocales</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" id="vocales-input" class="form-control mb-2" placeholder="Ingresa una cadena">
+                            <button class="btn btn-primary" onclick="ejecutarVocales()">Contar</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div id="result-vocales" class="alert alert-info" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
